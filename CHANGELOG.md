@@ -2,6 +2,10 @@
 
 All notable changes to `Newsletter Builder` will be documented in this file.
 
+## Unreleased
+
+- Only show draft newsletters on the front end to users who can edit them.
+
 ## 0.9.0 - 2026-11-04
 
 - Drop support for PHP 8.2

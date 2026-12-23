@@ -530,7 +530,7 @@ class Beehiiv implements Email_Provider {
 
 		$request_body = [
 			'email'               => $email,
-			'reactivate_existing' => true,
+			'reactivate_existing' => false,
 			'send_welcome_email'  => false,
 		];
 

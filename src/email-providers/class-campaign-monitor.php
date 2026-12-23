@@ -272,7 +272,7 @@ class Campaign_Monitor implements Email_Provider {
 		$result = $wrap->add(
 			[
 				'EmailAddress'   => $email,
-				'Resubscribe'    => true,
+				'Resubscribe'    => false,
 				'ConsentToTrack' => 'yes',
 				'CustomFields'   => $custom_fields,
 			]

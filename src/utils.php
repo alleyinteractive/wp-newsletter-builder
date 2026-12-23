@@ -157,6 +157,31 @@ function provider_sends_email(): bool {
 }
 
 /**
+ * Signs a list ID for output in a signup form.
+ *
+ * The subscribe endpoint only accepts signed list IDs, so visitors can only
+ * subscribe to lists that a signup form on the site offers.
+ *
+ * @param string $list_id The list ID.
+ * @return string The list ID and its signature.
+ */
+function sign_list_id( string $list_id ): string {
+	return $list_id . '.' . wp_hash( 'wp_newsletter_builder_list|' . $list_id, 'nonce' );
+}
+
+/**
+ * Gets the list ID from a value signed with sign_list_id().
+ *
+ * @param string $signed_list_id The signed list ID.
+ * @return string|null The list ID, or null if the signature isn't valid.
+ */
+function get_signed_list_id( string $signed_list_id ): ?string {
+	$list_id = substr( $signed_list_id, 0, (int) strrpos( $signed_list_id, '.' ) );
+
+	return '' !== $list_id && hash_equals( sign_list_id( $list_id ), $signed_list_id ) ? $list_id : null;
+}
+
+/**
  * Get the ID of the template assigned to a newsletter.
  *
  * @param int $newsletter_id The newsletter post ID.

@@ -48,7 +48,7 @@ $wp_newsletter_builder_content         = $content;
 	</div>
 	<?php
 	if ( ! empty( $wp_newsletter_builder_list_id ) ) {
-		printf( '<input type="hidden" name="wp-newsletter-builder-hidden" value="%s" />', esc_attr( $wp_newsletter_builder_list_id ) );
+		printf( '<input type="hidden" name="wp-newsletter-builder-hidden" value="%s" />', esc_attr( \WP_Newsletter_Builder\sign_list_id( $wp_newsletter_builder_list_id ) ) );
 	} else {
 		echo wp_kses_post( $wp_newsletter_builder_content );
 	}

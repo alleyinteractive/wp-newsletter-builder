@@ -19,6 +19,30 @@ class Rest_API_Fields {
 	public function __construct() {
 		add_action( 'rest_api_init', [ $this, 'register_field' ] );
 		add_action( 'rest_api_init', [ $this, 'register_search_fields' ] );
+		add_filter( 'rest_pre_insert_post', [ $this, 'ignore_breaking_meta' ], 10, 2 );
+	}
+
+	/**
+	 * Ignores the nb_breaking_* meta in requests from users who can't edit it.
+	 *
+	 * The block editor sends every meta field when any of them changes, so without
+	 * this the meta's auth_callback would stop these users from saving the post.
+	 *
+	 * @param mixed            $prepared_post The post to insert.
+	 * @param \WP_REST_Request $request       The request.
+	 * @return mixed
+	 */
+	public function ignore_breaking_meta( mixed $prepared_post, \WP_REST_Request $request ): mixed { // phpcs:ignore Squiz.Commenting.FunctionComment.IncorrectTypeHint
+		$meta = $request->get_param( 'meta' );
+
+		if ( is_array( $meta ) && ! current_user_can( 'publish_posts' ) ) {
+			$request->set_param(
+				'meta',
+				array_filter( $meta, fn ( $key ) => ! str_starts_with( (string) $key, 'nb_breaking_' ), ARRAY_FILTER_USE_KEY )
+			);
+		}
+
+		return $prepared_post;
 	}
 
 	/**

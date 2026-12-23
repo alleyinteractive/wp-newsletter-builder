@@ -58,32 +58,37 @@
     "post_types": [
       "post"
     ],
-    "type": "string"
+    "type": "string",
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_template": {
     "post_types": [
       "post"
     ],
     "type": "integer",
-    "default": 0
+    "default": 0,
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_from_name": {
     "post_types": [
       "post"
     ],
-    "type": "string"
+    "type": "string",
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_subject": {
     "post_types": [
       "post"
     ],
-    "type": "string"
+    "type": "string",
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_preview": {
     "post_types": [
       "post"
     ],
-    "type": "string"
+    "type": "string",
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_list": {
     "post_types": [
@@ -94,26 +99,31 @@
       "items": {
         "type": "string"
       }
-    }
+    },
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_header_img": {
     "post_types": [
       "post"
     ],
     "type": "integer",
-    "default": 0
+    "default": 0,
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_should_send": {
     "post_types": [
       "post"
     ],
-    "type": "boolean"
+    "type": "boolean",
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta"
   },
   "nb_breaking_content": {
     "post_types": [
       "post"
     ],
-    "type": "string"
+    "type": "string",
+    "auth_callback": "WP_Newsletter_Builder\\can_edit_breaking_meta",
+    "sanitize_callback": "WP_Newsletter_Builder\\sanitize_breaking_content"
   },
   "nb_newsletter_should_send": {
     "post_types": [

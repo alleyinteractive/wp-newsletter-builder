@@ -2,6 +2,11 @@
 
 All notable changes to `Newsletter Builder` will be documented in this file.
 
+## Unreleased
+
+- The subscribe endpoint only accepts lists from signup forms rendered by the site, and no longer returns the email provider's response. Clear any full-page cache after updating, so cached signup forms are rendered again. Custom forms that post to the endpoint need to sign their list IDs with `WP_Newsletter_Builder\sign_list_id()`.
+- Signing up no longer resubscribes people who unsubscribed (Campaign Monitor and Beehiiv).
+
 ## 0.9.0 - 2026-11-04
 
 - Drop support for PHP 8.2

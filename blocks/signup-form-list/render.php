@@ -34,7 +34,7 @@ if ( empty( $wp_newsletter_builder_title ) || empty( $wp_newsletter_builder_list
 			<?php if ( ! empty( $wp_newsletter_builder_description ) ) : ?>
 				<div class="wp-block-wp-newsletter-builder-signup-form-list__description"><?php echo esc_html( $wp_newsletter_builder_description ); ?></div>
 			<?php endif; ?>
-			<input type="checkbox" name="wp-newsletter-builder-checkbox" value="<?php echo esc_attr( $wp_newsletter_builder_list_id ); ?>" <?php echo esc_html( $wp_newsletter_builder_checked_str ); ?> />
+			<input type="checkbox" name="wp-newsletter-builder-checkbox" value="<?php echo esc_attr( \WP_Newsletter_Builder\sign_list_id( $wp_newsletter_builder_list_id ) ); ?>" <?php echo esc_html( $wp_newsletter_builder_checked_str ); ?> />
 		</div>
 	</label>
 </div>

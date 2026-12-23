@@ -244,7 +244,7 @@ class Rest_API_Endpoints {
 	 * @return array{
 	 *   success: bool,
 	 *   message: string,
-	 *   results?: array<string, array{success: bool, message: mixed}>,
+	 *   results?: array<string, array{success: bool, message: string}>,
 	 * }
 	 */
 	public function subscribe( WP_REST_Request $request ): array { // phpcs:ignore Squiz.Commenting.FunctionComment.IncorrectTypeHint
@@ -262,7 +262,14 @@ class Rest_API_Endpoints {
 				'message' => __( 'No lists provided.', 'wp-newsletter-builder' ),
 			];
 		}
-		$list_ids     = explode( ',', $list_ids_param );
+		$list_ids = array_map( __NAMESPACE__ . '\get_signed_list_id', explode( ',', $list_ids_param ) );
+		if ( in_array( null, $list_ids, true ) ) {
+			return [
+				'success' => false,
+				'message' => __( 'Invalid list provided.', 'wp-newsletter-builder' ),
+			];
+		}
+		$list_ids     = array_filter( $list_ids, 'is_string' );
 		$list_results = [];
 		global $newsletter_builder_email_provider;
 		if ( empty( $newsletter_builder_email_provider ) || ! $newsletter_builder_email_provider instanceof Email_Providers\Email_Provider ) {
@@ -281,7 +288,7 @@ class Rest_API_Endpoints {
 			} else {
 				$list_results[ $list_id ] = [
 					'success' => false,
-					'message' => $result,
+					'message' => __( 'Could not subscribe to this list.', 'wp-newsletter-builder' ),
 				];
 			}
 		}

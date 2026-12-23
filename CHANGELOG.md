@@ -2,6 +2,11 @@
 
 All notable changes to `Newsletter Builder` will be documented in this file.
 
+## Unreleased
+
+- Sending a newsletter from a post now requires permission to publish posts. The Newsletter sidebar is hidden for users without it.
+- Filter the content of newsletters created from posts the same way as post content.
+
 ## 0.9.0 - 2026-11-04
 
 - Drop support for PHP 8.2

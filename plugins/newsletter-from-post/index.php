@@ -35,7 +35,7 @@ add_action( 'init', __NAMESPACE__ . '\register_post_plugin_scripts' );
  */
 function action_enqueue_post_sidebar_assets(): void {
 	$post_type = get_edit_post_type();
-	if ( 'post' !== $post_type ) {
+	if ( 'post' !== $post_type || ! current_user_can( 'publish_posts' ) ) {
 		return;
 	}
 	$settings = new Settings();

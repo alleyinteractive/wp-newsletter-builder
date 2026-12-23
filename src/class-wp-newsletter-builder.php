@@ -136,7 +136,7 @@ class WP_Newsletter_Builder {
 	 */
 	public function on_after_insert_post( int $post_id ): void {
 		$post = get_post( $post_id );
-		if ( ! $post instanceof \WP_Post ) {
+		if ( ! $post instanceof \WP_Post || $post->ID < 1 ) {
 			return;
 		}
 		if ( 'post' !== $post->post_type ) {

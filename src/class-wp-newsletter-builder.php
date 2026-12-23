@@ -305,7 +305,9 @@ class WP_Newsletter_Builder {
 	}
 
 	/**
-	 * Modifies the query, so we can view draft newsletters as well as published ones.
+	 * Modifies the archive query, so editors can view draft newsletters as well as published ones.
+	 *
+	 * Single newsletters are left to WP_Query, which only shows a draft to users who can edit it.
 	 *
 	 * @param mixed $query The query.
 	 */
@@ -316,6 +318,8 @@ class WP_Newsletter_Builder {
 			&& isset( $query->query_vars['post_type'] )
 			&& ! $query->is_admin
 			&& 'nb_newsletter' === $query->query_vars['post_type']
+			&& ! $query->is_singular()
+			&& current_user_can( 'edit_others_posts' )
 		) {
 			$query->query['post_status']      = [ 'publish', 'draft' ];
 			$query->query_vars['post_status'] = [ 'publish', 'draft' ];

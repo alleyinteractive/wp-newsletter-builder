@@ -40,6 +40,38 @@ function sanitize_template_font( mixed $value ): string {
 }
 
 /**
+ * Whether a user can set up a newsletter to be sent when a post is published.
+ *
+ * Used as the auth_callback of the nb_breaking_* meta in config/post-meta.json.
+ *
+ * @param mixed $allowed  Whether the user can edit the meta. Unused.
+ * @param mixed $meta_key The meta key. Unused.
+ * @param mixed $post_id  The post ID. Unused.
+ * @param int   $user_id  The user ID.
+ * @return bool
+ */
+function can_edit_breaking_meta( mixed $allowed, mixed $meta_key, mixed $post_id, int $user_id ): bool {
+	return user_can( $user_id, 'publish_posts' );
+}
+
+/**
+ * Sanitizes the content of a newsletter created from a post, as WordPress does for post content.
+ *
+ * Used as the sanitize_callback of nb_breaking_content in config/post-meta.json. The
+ * newsletter can be published by someone else, so this has to happen on save.
+ *
+ * @param mixed $value The content.
+ * @return string
+ */
+function sanitize_breaking_content( mixed $value ): string {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+
+	return current_user_can( 'unfiltered_html' ) ? $value : wp_kses_post( $value );
+}
+
+/**
  * Register meta for posts or terms with sensible defaults and sanitization.
  *
  * @throws \InvalidArgumentException For unmet requirements.

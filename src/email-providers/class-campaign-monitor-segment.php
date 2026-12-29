@@ -332,7 +332,7 @@ class Campaign_Monitor_Segment implements Email_Provider {
 		$result = $subscribers->add(
 			[
 				'EmailAddress'   => $email,
-				'Resubscribe'    => true,
+				'Resubscribe'    => false,
 				'ConsentToTrack' => 'yes',
 				'CustomFields'   => $custom_fields,
 			]

@@ -4,7 +4,7 @@ Contributors: alleyinteractive
 
 Tags: alleyinteractive, wp-newsletter-builder
 
-Stable tag: 0.3.35
+Stable tag: 0.9.1
 
 Requires at least: 6.2
 
